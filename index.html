@@ -224,7 +224,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #qr svg,#qr img{width:100%;height:100%;display:block;object-fit:contain;margin:auto}
 #qmsg{font-size:34px;line-height:1.2;color:#5A3A2A}
 #qsub{font-size:26px;color:#9A7A6A;line-height:1.2}
-#qretry,#qsave{display:none}
+#qretry,#qsave,#qshare{display:none}#qr.fail{aspect-ratio:auto;height:auto;min-height:0;padding:14px 18px;font-size:clamp(16px,2.4vw,26px)}.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.qbtns .btn{font-size:clamp(15px,2.2vw,20px);padding:.55em 1em}
 #qback{position:fixed;right:28px;bottom:28px;min-height:72px;padding:0 40px;font-size:40px}
 @media (orientation:portrait){
 #s2{flex-direction:column}
@@ -345,7 +345,7 @@ body{font-size:18px}
 </style>
 <section class="scr" id="s6">
 <img class="ph" id="qphoto" alt="완성 사진">
-<div class="qrbox"><h2><span class="org">원주삼성어린이집과 특별한 크리스마스❤️</span><span class="plainonly" style="display:none">메리 크리스마스❤️</span></h2><div id="qr">QR 만드는 중…</div><div id="qmsg">휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요</div><div id="qsub">링크는 1시간 뒤에 사라져요</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn pri" id="qretry" type="button">다시 시도</button><button class="btn grn" id="qsave" type="button">태블릿에 사진 저장</button></div></div>
+<div class="qrbox"><h2><span class="org">원주삼성어린이집과 특별한 크리스마스❤️</span><span class="plainonly" style="display:none">메리 크리스마스❤️</span></h2><div id="qr">QR 만드는 중…</div><div id="qmsg">휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요</div><div id="qsub">링크는 1시간 뒤에 사라져요</div><div class="qbtns"><button class="btn pri" id="qretry" type="button">다시 시도</button><button class="btn grn" id="qsave" type="button">태블릿에 저장</button><button class="btn grn" id="qshare" type="button">퀵셰어로 보내기</button></div></div>
 <button class="btn grn" id="qback" type="button">돌아가기</button>
 </section>
 
@@ -676,20 +676,28 @@ async function upload(blob){
   return null}
 function viewLink(u){const [f,k]=u.split('#');return new URL('view.html?e=3',location.href).href+'#u='+encodeURIComponent(f)+'&k='+k+(PLAIN?'&p=1':'')+(TEST?'&t=1':'')}
 let qrUrl=null,qrFor=null;
-async function makeQR(){const q=$('qr');$('qretry').style.display='none';$('qsave').style.display='none';$('qsub').style.display='';
+let qrFailed=false;
+function qBtns(on){['qretry','qsave','qshare'].forEach(id=>$(id).style.display=on?'inline-flex':'none')}
+function qFail(msg){const q=$('qr');q.classList.add('fail');qrFailed=true;q.textContent='QR을 못 만들었어요';$('qmsg').innerHTML=msg;$('qsub').style.display='none';qBtns(true)}
+async function makeQR(){const q=$('qr');q.classList.remove('fail');qBtns(false);qrFailed=false;$('qsub').style.display='';
   if(qrUrl&&qrFor===finalUrl){drawQR(qrUrl);return}
+  if(navigator.onLine===false){qFail('인터넷이 끊겨 있어요<br>연결되면 자동으로 다시 만들어요<br><small style="font-size:.7em">지금은 태블릿에 저장하거나 퀵셰어로 보내 주세요</small>');return}
   q.textContent='QR 만드는 중…';$('qmsg').innerHTML='잠깐만 기다려 주세요';
   let enc=null;try{enc=await encrypt(finalBlob)}catch(e){}
   const up=enc?await upload(enc.blob):null;const u=up?up+'#'+enc.k:null;
-  if(!u){q.textContent='QR을 못 만들었어요';$('qmsg').innerHTML='인터넷 연결을 확인하고<br>다시 시도를 눌러 주세요<br><small style="opacity:.45;font-size:.6em">'+(enc?upDiag.join(' '):'enc')+'</small>';$('qsub').style.display='none';$('qretry').style.display='inline-flex';$('qsave').style.display='inline-flex';return}
+  if(!u){qFail('인터넷 연결을 확인하고<br>다시 시도를 눌러 주세요<br><small style="opacity:.45;font-size:.6em">'+(enc?upDiag.join(' '):'enc')+'</small>');return}
   qrUrl=u;qrFor=finalUrl;bump('qr');bumpOnline('qr');drawQR(u)}
+window.addEventListener('online',()=>{if(qrFailed&&$('s6').classList.contains('on'))makeQR()});
 function drawQR(u){const q=$('qr');if(typeof qrcode!=='function'){q.textContent='QR 도구를 못 불러왔어요';return}
   const g=qrcode(0,'L');g.addData(viewLink(u));if(/[?&]test=1/.test(location.search))window.__lastLink=viewLink(u);g.make();q.innerHTML=g.createSvgTag({cellSize:8,margin:2,scalable:true});$('qmsg').innerHTML='휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요'}
 $('toQR').onclick=()=>{bump('done');$('qphoto').src=finalUrl;show('s6');makeQR()};
-$('qretry').onclick=makeQR;
-$('qsave').onclick=async()=>{if(!finalBlob)return;const d=new Date(),nm='santa-photo-'+d.getHours()+'-'+d.getMinutes()+'-'+d.getSeconds()+'.jpg';
-  try{const f=new File([finalBlob],nm,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});$('qmsg').innerHTML='저장했어요!<br>선생님이 나중에 보내드릴게요';return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=finalUrl;a.download=nm;document.body.appendChild(a);a.click();a.remove();$('qmsg').innerHTML='저장했어요!<br>선생님이 나중에 보내드릴게요'};
+$('qretry').onclick=()=>{$('qr').textContent='다시 연결하는 중…';makeQR()};
+function photoName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'santa-photo-'+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.jpg'}
+$('qsave').onclick=()=>{if(!finalBlob)return;const a=document.createElement('a');a.href=finalUrl;a.download=photoName();document.body.appendChild(a);a.click();a.remove();
+  $('qmsg').innerHTML='태블릿에 저장했어요!<br><small style="font-size:.7em">갤러리 → 다운로드 앨범에 있어요</small>'};
+$('qshare').onclick=async()=>{if(!finalBlob)return;const f=new File([finalBlob],photoName(),{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});$('qmsg').innerHTML='보냈어요!'}catch(e){}return}
+  $('qsave').onclick();$('qmsg').innerHTML='이 기기는 바로 보내기가 안 돼요<br>태블릿에 저장했어요'};
 $('qback').onclick=()=>goHome();
 
 function goHome(){qrUrl=null;st.layout='grid';$('lay').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.l==='grid'));showThumbs();st.shots=[];st.picked=[];st.strokes=[];st.hist=[];st.stickers.slice().forEach(removeSticker);st.theme='santa';
