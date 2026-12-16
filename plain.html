@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <svg class="org" viewBox="0 0 640 110" style="width:min(70vw,560px);height:auto;margin-bottom:-18px" aria-label="2026 원주삼성어린이집"><path id="arc" d="M70 100 Q320 0 570 100" fill="none"/><text style="font-family:Dongle,Jua,sans-serif;font-weight:700" font-size="52" fill="#7A4A35" letter-spacing="2"><textPath href="#arc" startOffset="50%" text-anchor="middle">2026 원주삼성어린이집</textPath></text></svg>
 <div class="chars" id="startChars"></div>
 <h1>Santa Photo</h1>
-<p>시작을 누르면 5초마다 한 장씩, 8장을 찍어요.<br>그중에 마음에 드는 4장을 골라요!</p>
+<p>시작을 누르면 4초마다 한 장씩, 8장을 찍어요.<br>그중에 마음에 드는 4장을 골라요!</p>
 <button class="btn pri" id="go" type="button">시작하기</button>
 <div id="stats" hidden><div class="sbox"><b>포토부스 기록</b><div id="statsBody"></div><button type="button" class="btn pri" id="statsClose">닫기</button></div></div>
 <div id="err"></div>
@@ -106,6 +106,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;flex:1;align-content:start}
 #pick button{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;padding:0;border:5px solid transparent;background:#eee}
 #pick button img{width:100%;height:100%;object-fit:cover;display:block}
+#pv{position:fixed;inset:0;z-index:50;background:rgba(38,26,22,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#pv.open{display:flex}
+.pvtop{width:100%;max-width:1200px;display:flex;align-items:center;gap:16px;color:#fff;font-size:30px}
+.pvtop #pvCnt{flex:1;text-align:center}.pvtop #pvCnt b{color:#FFB4A8}
+.pvtop .btn{color:#2B2422;background:#fff;min-height:52px;font-size:26px;padding:0 26px}
+.pvmid{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;gap:12px}
+#pvBox{height:100%;max-width:calc(100% - 150px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#pvImg{max-width:100%;max-height:100%;border-radius:12px;border:8px solid #fff;display:block;user-select:none;-webkit-user-drag:none}
+#pvBox.sel #pvImg{border-color:var(--red)}
+.pvarr{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:#2B2422;font-size:48px;line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:6px}
+#pvPick{min-width:min(420px,90vw);font-size:30px}
+#pvPick:disabled{opacity:.6}
+@media (max-height:500px){.pvtop{font-size:20px}.pvtop .btn{min-height:38px;font-size:18px}#pvPick{min-height:44px;font-size:20px}.pvarr{width:46px;height:46px;font-size:34px}#pvImg{border-width:5px}}
+@media (max-width:600px){.pvtop{font-size:20px}.pvtop .btn{font-size:18px;min-height:40px;padding:0 16px}#pvBox{max-width:100%}.pvmid{position:relative}.pvarr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;font-size:32px;opacity:.85}#pvPrev{left:4px}#pvNext{right:4px}#pvPick{font-size:22px}}
 #pick button[aria-pressed=true]{border-color:var(--red)}
 #pick button span{position:absolute;right:6px;top:6px;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-size:32px;display:none;align-items:center;justify-content:center}
 #pick button[aria-pressed=true] span{display:flex}
@@ -115,12 +129,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <section class="scr" id="s3">
 <div class="left"><canvas class="prev" id="pv3" width="1200" height="1800"></canvas></div>
 <div class="right">
-<h2>마음에 드는 사진 <b>4장</b>을 골라요</h2>
+<h2>마음에 드는 사진 <b>4장</b>을 골라요</h2><p class="hint" style="margin:-8px 0 0">사진을 누르면 크게 보면서 고를 수 있어요</p>
 <div id="pick"></div>
 <div class="acts"><button class="btn" id="shuffle" type="button">자리 섞기</button><button class="btn" id="retake" type="button">다시 찍기</button></div>
 <button class="btn pri" id="toDeco" type="button" disabled>프레임 고르러 가기</button>
 </div>
 </section>
+<div id="pv"><div class="pvtop"><span id="pvNum"></span><span id="pvCnt"></span><button class="btn" id="pvClose" type="button">닫기</button></div>
+<div class="pvmid"><button class="pvarr" id="pvPrev" type="button" aria-label="이전 사진">‹</button><div id="pvBox"><img id="pvImg" alt="크게 보기"></div><button class="pvarr" id="pvNext" type="button" aria-label="다음 사진">›</button></div>
+<button class="btn pri" id="pvPick" type="button">이 사진 고르기</button></div>
 
 <!-- 3.5 프레임 고르기 -->
 <section class="scr" id="s35">
@@ -137,6 +154,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- 4. 꾸미기 -->
 <style>
 #stageBox{flex:1;position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 22px,#FBEDE5 22px 44px)}
+#zoomCtl{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:6}#zoomCtl button{min-width:56px;height:56px;border-radius:28px;border:3px solid #2B2422;background:#fff;color:#2B2422;font:inherit;font-size:34px;line-height:1;padding:0 14px;box-shadow:0 3px 0 #2B2422}#zoomCtl #zreset{font-size:22px;display:none}#zoomCtl.z #zreset{display:block}#zoomCtl button:disabled{opacity:.35}
+@media (max-height:500px),(max-width:600px){#zoomCtl{left:8px;bottom:8px;gap:6px}#zoomCtl button{min-width:40px;height:40px;font-size:24px;padding:0 10px}#zoomCtl #zreset{font-size:16px}}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 16px 36px rgba(90,40,20,.25);border-radius:6px;overflow:hidden;touch-action:none}
 #stage canvas{position:absolute;left:0;top:0}
 #stl{position:absolute;inset:0}
@@ -175,7 +194,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .bar .btn{min-height:64px}
 </style>
 <section class="scr" id="s4">
-<div id="stageBox"><div id="stage"><canvas id="fc" width="1200" height="1800"></canvas><canvas id="pc" width="1200" height="1800"></canvas><div id="stl"></div></div></div>
+<div id="stageBox"><div id="stage"><canvas id="fc" width="1200" height="1800"></canvas><canvas id="pc" width="1200" height="1800"></canvas><div id="stl"></div></div><div id="zoomCtl"><button type="button" id="zin" aria-label="확대">＋</button><button type="button" id="zout" aria-label="축소">－</button><button type="button" id="zreset">원래 크기</button></div></div>
 <div class="right">
 <h2 style="margin:0">스티커랑 그림으로 꾸며요</h2><p class="hint" style="margin:-6px 0 0">안 꾸미고 바로 넘어가도 괜찮아요!</p>
 <label class="daterow org">날짜 <input id="dateIn" type="text" inputmode="decimal" maxlength="10" value="2026.12.23" autocomplete="off"></label>
@@ -184,7 +203,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <button class="tab" role="tab" aria-selected="false" data-p="pp" type="button">그리기</button>
 <button class="tab" role="tab" aria-selected="false" data-p="pe" type="button">지우개</button>
 </div>
-<div class="pane on" id="ps"><div id="stk"></div><p class="hint">누르면 사진 가운데에 붙어요. 끌어서 옮기고, 초록 동그라미나 두 손가락으로 크기와 방향을 바꿔요.</p></div>
+<div class="pane on" id="ps"><div id="stk"></div><p class="hint">누르면 사진 가운데에 붙어요. 끌어서 옮기고, 초록 동그라미나 두 손가락으로 크기와 방향을 바꿔요. 사진은 ＋－ 버튼이나 두 손가락으로 확대해요.</p></div>
 <div class="pane" id="pp">
 <div class="pens" id="pens"></div>
 <div class="lab">굵기</div><div class="chips" id="sizes"></div>
@@ -492,9 +511,9 @@ function bump(k){if(TEST)return;try{const o=JSON.parse(localStorage.getItem('pbS
 function bumpOnline(n){if(TEST)return;try{fetch('https://api.counterapi.dev/v1/'+CNT_NS+'/'+CNT_V+'-'+n+'/up',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{})}catch(e){}}
 function setDate(d){T2=PLAIN?'':(d||'').trim()+' 원주삼성어린이집'}
 setDate(DEF_DATE);
-const st={sec:5,shots:[],picked:[],order:[0,1,2,3],theme:'santa',stickers:[],strokes:[],hist:[],tab:'ps',layout:'grid',pen:'#FFFFFF',pw:14,ew:44,k:1,sel:null};
+const st={sec:4,shots:[],picked:[],order:[0,1,2,3],theme:'santa',stickers:[],strokes:[],hist:[],tab:'ps',layout:'grid',pen:'#FFFFFF',pw:14,ew:44,k:1,sel:null};
 let stream=null,actx=null,uid=0;
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s4')requestAnimationFrame(fitStage)}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s4'){st.z=1;st.px=st.py=0;requestAnimationFrame(fitStage)}}
 $('startChars').innerHTML=svgOf(200,C.rudolph)+svgOf(200,C.santa)+svgOf(200,C.snowman);
 
 /* ---------- sound ---------- */
@@ -503,7 +522,7 @@ function shutter(){if(!actx)return;const n=actx.sampleRate*.12,b=actx.createBuff
 
 /* ---------- shooting ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const TEST=/[?&]test=1/.test(location.search);
+const TEST=/[?&]test=1/.test(location.search);if(TEST)window.__t={get st(){return st},get stage(){return stage}};
 const CLOSE_AT=Date.UTC(2026,11,31,15,0); // 2027-01-01 00:00 KST
 if(!TEST&&Date.now()>=CLOSE_AT){const d=document.createElement('div');d.id='closed';d.innerHTML='<div><div style="font-size:72px">🎄</div><h2>올해 크리스마스 포토부스는<br>끝났어요</h2><p>함께해 주셔서 고마워요!</p><p id="closedContact"></p></div>';document.body.appendChild(d)}
 $('go').onclick=async()=>{bump('start');
@@ -551,8 +570,20 @@ async function shoot(){
 function shuffle(){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}st.order=a}
 function placed(){const out=[null,null,null,null];if(st.picked.length===4)st.picked.forEach((p,i)=>out[st.order[i]]=st.shots[p]);else st.picked.forEach((p,i)=>out[i]=st.shots[p]);return out}
 function buildPick(){$('pick').innerHTML=st.shots.map((c,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false" aria-label="'+(i+1)+'번 사진"><img src="'+c.toDataURL('image/jpeg',.7)+'" alt=""><span></span></button>').join('');shuffle();updPick()}
-$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=st.picked.indexOf(i);
-  if(k>=0)st.picked.splice(k,1);else if(st.picked.length<4)st.picked.push(i);updPick()};
+let pvI=0;
+function pvOrder(){return[...$('pick').querySelectorAll('button')].map(b=>+b.dataset.i)}
+function pvShow(){const o=pvOrder(),i=o[pvI],k=st.picked.indexOf(i),full=st.picked.length>=4&&k<0;
+  $('pvImg').src=st.shots[i].toDataURL('image/jpeg',.85);$('pvNum').textContent=(pvI+1)+' / '+o.length;
+  $('pvCnt').innerHTML='고른 사진 <b>'+st.picked.length+'</b> / 4';
+  const b=$('pvPick');b.disabled=full;b.className='btn '+(k>=0?'grn':'pri');b.textContent=k>=0?'✓ '+(k+1)+'번째로 골랐어요 (빼기)':full?'4장 다 골랐어요':'이 사진 고르기';
+  $('pvBox').classList.toggle('sel',k>=0)}
+function pvOpen(n){pvI=n;$('pv').classList.add('open');pvShow()}
+function pvGo(d){const n=pvOrder().length;pvI=(pvI+d+n)%n;pvShow()}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pvOpen(pvOrder().indexOf(+b.dataset.i))};
+$('pvPick').onclick=()=>{const i=pvOrder()[pvI],k=st.picked.indexOf(i);if(k>=0)st.picked.splice(k,1);else if(st.picked.length<4)st.picked.push(i);updPick();pvShow();
+  if(k<0&&st.picked.length===4)setTimeout(()=>$('pv').classList.remove('open'),450)};
+$('pvPrev').onclick=()=>pvGo(-1);$('pvNext').onclick=()=>pvGo(1);$('pvClose').onclick=()=>$('pv').classList.remove('open');
+{let sx=null;$('pvBox').addEventListener('pointerdown',e=>sx=e.clientX);$('pvBox').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)pvGo(e.clientX<sx?1:-1);sx=null})}
 function updPick(){$('pick').querySelectorAll('button').forEach(b=>{const k=st.picked.indexOf(+b.dataset.i);b.setAttribute('aria-pressed',k>=0);b.querySelector('span').textContent=k>=0?k+1:''});
   $('toDeco').disabled=st.picked.length!==4;$('shuffle').disabled=st.picked.length!==4;
   renderFrame($('pv3').getContext('2d'),'plain',placed(),T1,T2)}
@@ -581,8 +612,16 @@ async function renderStrip(c,k,photos){const th=THEMES[k],full=await bgCanvas(k)
 function redraw(){sizeStage();renderAny(fx,st.theme,placed());drawPen(px,true)}
 function drawPen(c,clear){if(clear)c.clearRect(0,0,c.canvas.width,c.canvas.height);c.save();c.lineCap='round';c.lineJoin='round';
   for(const s of st.strokes){c.globalCompositeOperation=s.c==='erase'?'destination-out':'source-over';c.strokeStyle=s.c==='erase'?'#000':s.c;c.lineWidth=s.w;c.beginPath();s.p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(s.p.length===1)c.lineTo(s.p[0][0]+.1,s.p[0][1]);c.stroke()}c.restore()}
-function fitStage(){const mg=innerHeight<500?8:40,bw=box.clientWidth-mg,bh=box.clientHeight-mg;if(bw<=0)return;const w=LW(),h=LH(),k=Math.min(bw/w,bh/h);st.k=k;
-  stage.style.transform='translate('+((box.clientWidth-w*k)/2)+'px,'+((box.clientHeight-h*k)/2)+'px) scale('+k+')';st.stickers.forEach(place)}
+let baseK=1;st.z=1;st.px=0;st.py=0;
+function fitStage(){const mg=innerHeight<500?8:40,bw=box.clientWidth-mg,bh=box.clientHeight-mg;if(bw<=0)return;const w=LW(),h=LH();baseK=Math.min(bw/w,bh/h);const k=baseK*st.z;st.k=k;
+  const lx=st.z>1?Math.max(0,(w*k-box.clientWidth)/2)+80:0,ly=st.z>1?Math.max(0,(h*k-box.clientHeight)/2)+80:0;st.px=Math.max(-lx,Math.min(lx,st.px));st.py=Math.max(-ly,Math.min(ly,st.py));
+  stage.style.transform='translate('+((box.clientWidth-w*k)/2+st.px)+'px,'+((box.clientHeight-h*k)/2+st.py)+'px) scale('+k+')';st.stickers.forEach(place);
+  $('zoomCtl').classList.toggle('z',st.z>1.001);$('zout').disabled=st.z<=1.001;$('zin').disabled=st.z>=3.999}
+function zoomAt(z,cx,cy){const w=LW(),h=LH(),k=baseK*st.z,tx=(box.clientWidth-w*k)/2+st.px,ty=(box.clientHeight-h*k)/2+st.py,ix=(cx-tx)/k,iy=(cy-ty)/k;
+  st.z=Math.max(1,Math.min(4,z));const k2=baseK*st.z;st.px=cx-ix*k2-(box.clientWidth-w*k2)/2;st.py=cy-iy*k2-(box.clientHeight-h*k2)/2;if(st.z<=1.001){st.z=1;st.px=st.py=0}fitStage()}
+$('zin').onclick=()=>zoomAt(st.z*1.5,box.clientWidth/2,box.clientHeight/2);
+$('zout').onclick=()=>zoomAt(st.z/1.5,box.clientWidth/2,box.clientHeight/2);
+$('zreset').onclick=()=>{st.z=1;st.px=st.py=0;fitStage()};
 const ro=new ResizeObserver(fitStage);ro.observe(box);
 $('frames').innerHTML=Object.entries(THEMES).filter(([k,t])=>!t.hidden).map(([k,t])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===st.theme)+'"><img alt="" data-th="'+k+'"><span>'+t.name+'</span></button>').join('');
 const thumbs={grid:{},strip:{}};let thumbBusy={};
@@ -646,8 +685,19 @@ function end(ev){pts.delete(ev.pointerId);if(drag&&(drag.pinch?pts.size<2:drag.p
 addEventListener('pointerup',end);addEventListener('pointercancel',end);
 let stroke=null;
 function loc(ev){const r=stage.getBoundingClientRect();return[(ev.clientX-r.left)/st.k,(ev.clientY-r.top)/st.k]}
-stage.addEventListener('pointerdown',ev=>{if(st.tab!=='pp'&&st.tab!=='pe'){select(null);return}stroke=st.tab==='pe'?{c:'erase',w:st.ew,p:[loc(ev)]}:{c:st.pen,w:st.pw,p:[loc(ev)]};st.strokes.push(stroke);st.hist.push({t:'pen'});stage.setPointerCapture(ev.pointerId);drawPen(px,true)});
-stage.addEventListener('pointermove',ev=>{if(stroke){stroke.p.push(loc(ev));drawPen(px,true)}});
+const sp=new Map();let pinch=null,pan=null;
+function boxPt(x,y){const r=box.getBoundingClientRect();return[x-r.left,y-r.top]}
+addEventListener('pointermove',ev=>{if(!sp.has(ev.pointerId))return;sp.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pinch&&sp.size>=2){const [a,b]=[...sp.values()],d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=boxPt((a[0]+b[0])/2,(a[1]+b[1])/2);
+    st.z=pinch.z0;st.px=pinch.px0;st.py=pinch.py0;zoomAt(pinch.z0*d/pinch.d0,pinch.m[0],pinch.m[1]);if(st.z>1){st.px+=m[0]-pinch.m[0];st.py+=m[1]-pinch.m[1];fitStage()}}
+  else if(pan){st.px=pan.px0+ev.clientX-pan.x0;st.py=pan.py0+ev.clientY-pan.y0;fitStage()}});
+function spEnd(ev){sp.delete(ev.pointerId);if(sp.size<2)pinch=null;if(!sp.size)pan=null}
+addEventListener('pointerup',spEnd);addEventListener('pointercancel',spEnd);
+stage.addEventListener('pointerdown',ev=>{sp.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(sp.size===2){if(stroke){st.strokes.pop();st.hist.pop();stroke=null;drawPen(px,true)}pan=null;const [a,b]=[...sp.values()];pinch={d0:Math.max(10,Math.hypot(b[0]-a[0],b[1]-a[1])),z0:st.z,px0:st.px,py0:st.py,m:boxPt((a[0]+b[0])/2,(a[1]+b[1])/2)};return}
+  if(sp.size>2||pinch)return;
+  if(st.tab!=='pp'&&st.tab!=='pe'){select(null);if(st.z>1)pan={x0:ev.clientX,y0:ev.clientY,px0:st.px,py0:st.py};return}stroke=st.tab==='pe'?{c:'erase',w:st.ew,p:[loc(ev)]}:{c:st.pen,w:st.pw,p:[loc(ev)]};st.strokes.push(stroke);st.hist.push({t:'pen'});stage.setPointerCapture(ev.pointerId);drawPen(px,true)});
+stage.addEventListener('pointermove',ev=>{if(stroke&&!pinch){stroke.p.push(loc(ev));drawPen(px,true)}});
 stage.addEventListener('pointerup',()=>stroke=null);
 
 /* ---------- finish ---------- */
