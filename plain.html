@@ -674,7 +674,7 @@ async function upload(blob){
     try{const f=new FormData();f.append('files[]',blob,name);const r=await fetch(ep,{method:'POST',body:f});const j=await r.json().catch(()=>null);
       const t=j&&j.files&&j.files[0]&&j.files[0].url;if(t&&/^https:\/\//.test(t)){if(await readable(t,n))return t;break}else upDiag.push('U'+r.status)}catch(e){upDiag.push('Ux')}}
   return null}
-function viewLink(u){const [f,k]=u.split('#');return new URL('view.html?e=2',location.href).href+'#u='+encodeURIComponent(f)+'&k='+k+(PLAIN?'&p=1':'')+(TEST?'&t=1':'')}
+function viewLink(u){const [f,k]=u.split('#');return new URL('view.html?e=3',location.href).href+'#u='+encodeURIComponent(f)+'&k='+k+(PLAIN?'&p=1':'')+(TEST?'&t=1':'')}
 let qrUrl=null,qrFor=null;
 async function makeQR(){const q=$('qr');$('qretry').style.display='none';$('qsave').style.display='none';$('qsub').style.display='';
   if(qrUrl&&qrFor===finalUrl){drawQR(qrUrl);return}

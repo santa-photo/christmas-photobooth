@@ -29,7 +29,7 @@ button{margin-top:18px;width:100%;max-width:480px;min-height:60px;border:0;borde
 const box=document.getElementById('box');
 const m=location.hash.match(/u=([^&]+)/);let u=null;
 try{u=m&&decodeURIComponent(m[1])}catch(e){}
-const ok=u&&/^https:\/\/(litter\.catbox\.moe|files\.catbox\.moe|tmpfiles\.org)\//.test(u);
+const ok=u&&/^https:\/\/(photo\.santa-photo\.workers\.dev|litter\.catbox\.moe|files\.catbox\.moe|tmpfiles\.org|[a-z0-9]+\.uguu\.se)\//.test(u);
 if(!ok){box.innerHTML='<div class="err">사진 주소가 올바르지 않아요.</div>'}
 else{
   const km=location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/);
