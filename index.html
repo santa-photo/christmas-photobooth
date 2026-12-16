@@ -664,6 +664,8 @@ let upDiag=[];
 async function readable(u,n){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok){upDiag.push('r'+r.status);return false}const ok=(await r.arrayBuffer()).byteLength===n;if(!ok)upDiag.push('rs');return ok}catch(e){upDiag.push('rx');return false}}
 async function upload(blob){
   const name='santa-photo.dat',n=blob.size;upDiag=[];
+  try{const r=await fetch('https://photo.santa-photo.workers.dev/up',{method:'POST',body:blob,headers:{'Content-Type':'application/octet-stream'}});const j=await r.json().catch(()=>null);
+    if(j&&j.url){if(await readable(j.url,n))return j.url}else upDiag.push('W'+r.status)}catch(e){upDiag.push('Wx')}
   try{const f=new FormData();f.append('reqtype','fileupload');f.append('time','1h');f.append('fileToUpload',blob,name);const r=await fetch('https://litterbox.catbox.moe/resources/internals/api.php',{method:'POST',body:f});const t=(await r.text()).trim();
     if(/^https:\/\//.test(t)){if(await readable(t,n))return t}else upDiag.push('L'+r.status)}catch(e){upDiag.push('Lx')}
   try{const f=new FormData();f.append('file',blob,name);const r=await fetch('https://tmpfiles.org/api/v1/upload',{method:'POST',body:f});const j=await r.json().catch(()=>null);
