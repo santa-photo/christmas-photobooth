@@ -523,7 +523,7 @@ function shutter(){if(!actx)return;const n=actx.sampleRate*.12,b=actx.createBuff
 
 /* ---------- shooting ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const TEST=/[?&]test=1/.test(location.search);if(TEST)window.__t={get st(){return st},get stage(){return stage}};
+const TEST=/[?&]test=1/.test(location.search);try{indexedDB.deleteDatabase('santaPhotos')}catch(e){}if(TEST)window.__t={get st(){return st},get stage(){return stage}};
 const CLOSE_AT=Date.UTC(2026,11,31,15,0); // 2027-01-01 00:00 KST
 if(!TEST&&Date.now()>=CLOSE_AT){const d=document.createElement('div');d.id='closed';d.innerHTML='<div><div style="font-size:72px">🎄</div><h2>올해 크리스마스 포토부스는<br>끝났어요</h2><p>함께해 주셔서 고마워요!</p><p id="closedContact"></p></div>';document.body.appendChild(d)}
 $('go').onclick=async()=>{bump('start');
