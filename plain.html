@@ -243,7 +243,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #qr svg,#qr img{width:100%;height:100%;display:block;object-fit:contain;margin:auto}
 #qmsg{font-size:34px;line-height:1.2;color:#5A3A2A}
 #qsub{font-size:26px;color:#9A7A6A;line-height:1.2}
-#qretry{display:none}#leave{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}#leave[hidden]{display:none}#leave .sbox{display:flex;flex-direction:column;gap:12px;text-align:center;background:#fff;border-radius:24px;padding:26px 28px;width:min(460px,90vw);font-size:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}#leave .sbox>b{font-size:28px;color:#D7362C}#leave p{margin:0;line-height:1.5;color:#5A3A22;font-size:18px}#leave .btn{min-height:56px;font-size:22px}#qnav{position:fixed;right:24px;bottom:24px;display:flex;gap:10px;z-index:5}#qnav .btn{min-height:64px;padding:0 26px;font-size:28px}#qdeco{background:#fff;color:#2B2422;border:3px solid #2B2422}#qr.fail{aspect-ratio:auto;height:auto;min-height:0;padding:14px 18px;font-size:clamp(16px,2.4vw,26px)}.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.qbtns .btn{font-size:clamp(15px,2.2vw,20px);padding:.55em 1em}
+#qretry{display:none}#leave{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}#leave[hidden]{display:none}#leave .sbox{display:flex;flex-direction:column;gap:12px;text-align:center;background:#fff;border-radius:24px;padding:26px 28px;width:min(460px,90vw);font-size:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}#leave .sbox>b{font-size:28px;color:#D7362C}#leave p{margin:0;line-height:1.5;color:#5A3A22;font-size:18px}#leave .btn{min-height:56px;font-size:22px}@media (max-height:500px){#leave .sbox{padding:14px 18px;gap:7px}#leave .sbox>b{font-size:20px}#leave p{font-size:14px}#leave .btn{min-height:38px;font-size:16px}}#qnav{position:fixed;right:24px;bottom:24px;display:flex;gap:10px;z-index:5}#qnav .btn{min-height:64px;padding:0 26px;font-size:28px}#qdeco{background:#fff;color:#2B2422;border:3px solid #2B2422}#qr.fail{aspect-ratio:auto;height:auto;min-height:0;padding:14px 18px;font-size:clamp(16px,2.4vw,26px)}.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.qbtns .btn{font-size:clamp(15px,2.2vw,20px);padding:.55em 1em}
 
 @media (orientation:portrait){
 #s2{flex-direction:column}
@@ -367,7 +367,7 @@ body{font-size:18px}
 <div class="qrbox"><h2><span class="org">원주삼성어린이집과 특별한 크리스마스❤️</span><span class="plainonly" style="display:none">메리 크리스마스❤️</span></h2><div id="qr">QR 만드는 중…</div><div id="qmsg">휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요</div><div id="qsub">링크는 1시간 뒤에 사라져요</div><div class="qbtns"><button class="btn pri" id="qretry" type="button">다시 시도</button></div></div>
 <div id="qnav"><button class="btn" id="qdeco" type="button">꾸미기로 돌아가기</button><button class="btn grn" id="qsave" type="button">태블릿에 저장</button><button class="btn pri" id="qback" type="button">처음으로</button></div>
 </section>
-<div id="leave" hidden><div class="sbox"><b>이 사진이 사라져요</b><p>QR도 안 만들고 태블릿에도 저장하지 않았어요.<br>그래도 처음으로 갈까요?</p><button type="button" class="btn grn" id="lvSave">태블릿에 저장하고 처음으로</button><button type="button" class="btn pri" id="lvHome">그냥 처음으로</button><button type="button" class="btn" id="lvCancel">취소</button></div></div>
+<div id="leave" hidden><div class="sbox"><b>이 사진이 사라져요</b><p>QR도 안 만들고 태블릿에도 저장하지 않았어요.<br>그래도 처음으로 갈까요?</p><button type="button" class="btn grn" id="lvSave">태블릿에 저장하고 처음으로</button><button type="button" class="btn pri" id="lvHome">그냥 처음으로</button><button type="button" class="btn" id="lvDeco" style="background:#fff;color:#2B2422;border:3px solid #2B2422">꾸미기로 돌아가기</button><button type="button" class="btn" id="lvCancel">취소</button></div></div>
 
 <script>
 {
@@ -751,6 +751,7 @@ let qSaved=false;
 $('qback').onclick=()=>{if(qrUrl||qSaved){goHome();return}$('leave').hidden=false};
 $('qdeco').onclick=()=>show('s4');
 $('lvCancel').onclick=()=>$('leave').hidden=true;
+$('lvDeco').onclick=()=>{$('leave').hidden=true;show('s4')};
 $('lvHome').onclick=()=>{$('leave').hidden=true;goHome()};
 $('lvSave').onclick=()=>{$('qsave').onclick();$('leave').hidden=true;setTimeout(goHome,600)};
 
