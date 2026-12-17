@@ -48,8 +48,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #s1 p{margin:0;font-size:32px;color:#7A4A35}
 #closed{position:fixed;inset:0;z-index:100;background:var(--bg,#FBF3EC);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5A3A22}
 #closed h2{font-size:clamp(28px,5vw,48px);margin:10px 0;color:#D7362C}#closed p{font-size:clamp(18px,3vw,26px);margin:6px 0}
-#gal{position:fixed;inset:0;z-index:60;background:#FBF3EC;display:flex;flex-direction:column;padding:16px;gap:12px}#gal[hidden],#leave[hidden]{display:none}.gtop{display:flex;align-items:center;gap:14px;font-size:28px}.gtop span{flex:1;font-size:20px;color:#8A6A55}.gtop .btn{min-height:52px;font-size:24px;padding:0 24px}#galGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}#galGrid button{border:0;padding:6px;background:#fff;border-radius:12px;box-shadow:0 3px 0 #EADBD0;display:flex;flex-direction:column;gap:4px;font:inherit;font-size:16px;color:#5A3A22}#galGrid img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#eee}#galGrid .strip img{aspect-ratio:1/3;object-fit:contain}
-#leave{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}#leave .sbox{display:flex;flex-direction:column;gap:12px;text-align:center;background:#fff;border-radius:24px;padding:26px 28px;width:min(460px,90vw);font-size:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}#leave .sbox>b{font-size:28px;color:#D7362C}#leave .btn{min-height:56px;font-size:24px}#leave p{font-size:18px}#leave p{margin:0;line-height:1.5;color:#5A3A22}
 #stats{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:50}
 #stats[hidden]{display:none}
 #stats .sbox{background:#fff;border-radius:24px;padding:26px 34px;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:26px;color:#5A3A22;min-width:300px}
@@ -70,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <h1>Santa Photo</h1>
 <p>시작을 누르면 4초마다 한 장씩, 8장을 찍어요.<br>그중에 마음에 드는 4장을 골라요!</p>
 <button class="btn pri" id="go" type="button">시작하기</button>
-<div id="stats" hidden><div class="sbox"><b>포토부스 기록</b><div id="statsBody"></div><button type="button" class="btn grn" id="galOpen">저장된 사진 보기</button><button type="button" class="btn pri" id="statsClose">닫기</button></div></div>
+<div id="stats" hidden><div class="sbox"><b>포토부스 기록</b><div id="statsBody"></div><button type="button" class="btn pri" id="statsClose">닫기</button></div></div>
 <div id="err"></div>
 </section>
 
@@ -245,8 +243,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #qr svg,#qr img{width:100%;height:100%;display:block;object-fit:contain;margin:auto}
 #qmsg{font-size:34px;line-height:1.2;color:#5A3A2A}
 #qsub{font-size:26px;color:#9A7A6A;line-height:1.2}
-#qretry,#qsave,#qshare{display:none}#qr.fail{aspect-ratio:auto;height:auto;min-height:0;padding:14px 18px;font-size:clamp(16px,2.4vw,26px)}.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.qbtns .btn{font-size:clamp(15px,2.2vw,20px);padding:.55em 1em}
-#qback{position:fixed;right:28px;bottom:28px;min-height:72px;padding:0 40px;font-size:40px}
+#qretry{display:none}#leave{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}#leave[hidden]{display:none}#leave .sbox{display:flex;flex-direction:column;gap:12px;text-align:center;background:#fff;border-radius:24px;padding:26px 28px;width:min(460px,90vw);font-size:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}#leave .sbox>b{font-size:28px;color:#D7362C}#leave p{margin:0;line-height:1.5;color:#5A3A22;font-size:18px}#leave .btn{min-height:56px;font-size:22px}#qnav{position:fixed;right:24px;bottom:24px;display:flex;gap:10px;z-index:5}#qnav .btn{min-height:64px;padding:0 26px;font-size:28px}#qdeco{background:#fff;color:#2B2422;border:3px solid #2B2422}#qr.fail{aspect-ratio:auto;height:auto;min-height:0;padding:14px 18px;font-size:clamp(16px,2.4vw,26px)}.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.qbtns .btn{font-size:clamp(15px,2.2vw,20px);padding:.55em 1em}
+
 @media (orientation:portrait){
 #s2{flex-direction:column}
 .cam{width:min(92vw,calc(62dvh * 4 / 3))}
@@ -263,7 +261,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #final{height:62vh;max-width:90vw}
 #s6 .ph{height:34vh}
 #qr{width:min(34vh,340px)}
-#qback{right:20px;bottom:20px}
+#qnav{right:16px;bottom:16px}
 }
 /* 휴대폰 세로 */
 @media (orientation:portrait) and (max-width:700px){
@@ -315,7 +313,7 @@ body{font-size:20px}
 #s6 h2{font-size:19px;word-break:keep-all}
 #qr{width:min(40vw,19dvh);padding:6px;border-width:4px;box-shadow:0 4px 0 #2B2B2B;border-radius:14px}
 #qmsg{font-size:15px}#qsub{font-size:12px}
-#qback{min-height:44px;font-size:20px;padding:0 20px;right:12px;bottom:12px}
+#qnav{right:8px;bottom:8px;gap:6px}#qnav .btn{min-height:42px;font-size:17px;padding:0 14px}
 }
 /* 휴대폰 가로 */
 @media (orientation:landscape) and (max-height:500px){
@@ -361,16 +359,15 @@ body{font-size:18px}
 #s6 h2{font-size:24px}
 #qr{width:min(46dvh,240px);padding:8px;border-width:4px;box-shadow:0 4px 0 #2B2B2B}
 #qmsg{font-size:17px}#qsub{font-size:14px}
-#qback{min-height:44px;font-size:20px;padding:0 20px;right:12px;bottom:12px}
+#qnav{right:8px;bottom:8px;gap:6px}#qnav .btn{min-height:42px;font-size:17px;padding:0 14px}
 }
 </style>
 <section class="scr" id="s6">
 <img class="ph" id="qphoto" alt="완성 사진">
-<div class="qrbox"><h2><span class="org">원주삼성어린이집과 특별한 크리스마스❤️</span><span class="plainonly" style="display:none">메리 크리스마스❤️</span></h2><div id="qr">QR 만드는 중…</div><div id="qmsg">휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요</div><div id="qsub">링크는 1시간 뒤에 사라져요</div><div class="qbtns"><button class="btn pri" id="qretry" type="button">다시 시도</button><button class="btn grn" id="qsave" type="button">태블릿에 저장</button><button class="btn grn" id="qshare" type="button">퀵셰어로 보내기</button></div></div>
-<button class="btn grn" id="qback" type="button">돌아가기</button>
+<div class="qrbox"><h2><span class="org">원주삼성어린이집과 특별한 크리스마스❤️</span><span class="plainonly" style="display:none">메리 크리스마스❤️</span></h2><div id="qr">QR 만드는 중…</div><div id="qmsg">휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요</div><div id="qsub">링크는 1시간 뒤에 사라져요</div><div class="qbtns"><button class="btn pri" id="qretry" type="button">다시 시도</button></div></div>
+<div id="qnav"><button class="btn" id="qdeco" type="button">꾸미기로 돌아가기</button><button class="btn grn" id="qsave" type="button">태블릿에 저장</button><button class="btn pri" id="qback" type="button">처음으로</button></div>
 </section>
-<div id="gal" hidden><div class="gtop"><b>저장된 사진</b><span id="galInfo"></span><button type="button" class="btn" id="galClose">닫기</button></div><div id="galGrid"></div></div>
-<div id="leave" hidden><div class="sbox"><b>QR을 아직 못 만들었어요</b><p>사진은 태블릿에 보관돼 있어요.<br>처음 화면 제목을 꾹 누르면 <b>저장된 사진</b>에서 다시 받을 수 있어요.</p><button type="button" class="btn grn" id="lvDeco">꾸미기로 돌아가기</button><button type="button" class="btn pri" id="lvHome">처음으로 가기</button><button type="button" class="btn" id="lvCancel">취소</button></div></div>
+<div id="leave" hidden><div class="sbox"><b>이 사진이 사라져요</b><p>QR도 안 만들고 태블릿에도 저장하지 않았어요.<br>그래도 처음으로 갈까요?</p><button type="button" class="btn grn" id="lvSave">태블릿에 저장하고 처음으로</button><button type="button" class="btn pri" id="lvHome">그냥 처음으로</button><button type="button" class="btn" id="lvCancel">취소</button></div></div>
 
 <script>
 {
@@ -706,24 +703,10 @@ stage.addEventListener('pointerup',()=>stroke=null);
 
 /* ---------- finish ---------- */
 let finalBlob=null,finalUrl=null;
-/* ---------- local photo keeping (IndexedDB) ---------- */
-let dbP=null;function db(){if(!dbP)dbP=new Promise((ok,no)=>{const r=indexedDB.open('santaPhotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return dbP}
-async function keepPhoto(blob){try{const d=await db(),id=Date.now();await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put({id,blob,lay:st.layout});t.oncomplete=ok;t.onerror=()=>no(t.error)});pruneKept();return id}catch(e){return null}}
-async function allKept(){try{const d=await db();return await new Promise((ok,no)=>{const r=d.transaction('p').objectStore('p').getAll();r.onsuccess=()=>ok(r.result.sort((a,b)=>b.id-a.id));r.onerror=()=>no(r.error)})}catch(e){return[]}}
-async function pruneKept(){const a=await allKept(),old=Date.now()-3*864e5;const del=a.filter((p,i)=>i>=300||p.id<old);if(!del.length)return;const d=await db(),t=d.transaction('p','readwrite');del.forEach(p=>t.objectStore('p').delete(p.id))}
-let galUrls=[];
-async function openGal(){$('stats').hidden=true;galUrls.forEach(u=>URL.revokeObjectURL(u));galUrls=[];const a=await allKept();
-  $('galInfo').textContent=a.length?a.length+'장 · 3일 동안 보관돼요 · 누르면 QR·저장·퀵셰어를 다시 할 수 있어요':'아직 저장된 사진이 없어요';
-  $('galGrid').innerHTML=a.map(p=>{const u=URL.createObjectURL(p.blob);galUrls.push(u);const d=new Date(p.id);return '<button type="button" data-id="'+p.id+'" class="'+(p.lay==='strip'?'strip':'')+'"><img src="'+u+'" alt=""><span>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span></button>'}).join('');
-  $('gal').hidden=false}
-$('galOpen').onclick=openGal;$('galClose').onclick=()=>$('gal').hidden=true;
-$('galGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const p=(await allKept()).find(x=>x.id===+b.dataset.id);if(!p)return;
-  finalBlob=p.blob;if(finalUrl)URL.revokeObjectURL(finalUrl);finalUrl=URL.createObjectURL(p.blob);qrUrl=null;$('gal').hidden=true;$('qphoto').src=finalUrl;fromGal=true;show('s6');makeQR()};
-let fromGal=false;
 $('done').onclick=async()=>{select(null);const c=document.createElement('canvas');c.width=LW();c.height=LH();const x=c.getContext('2d');
   await renderAny(x,st.theme,placed());
   for(const s of st.stickers){const im=await img(svgUrl(stSvg(s.k)));if(!im)continue;x.save();x.translate(s.x,s.y);x.rotate(s.r);x.scale(s.s,s.s);x.drawImage(im,-130,-130,260,260);x.restore()}
-  {const pcv=document.createElement('canvas');pcv.width=LW();pcv.height=LH();drawPen(pcv.getContext('2d'),false);x.drawImage(pcv,0,0)}finalBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(finalUrl)URL.revokeObjectURL(finalUrl);finalUrl=URL.createObjectURL(finalBlob);$('final').src=finalUrl;$('saved').textContent='';fromGal=false;keepPhoto(finalBlob);show('s5')};
+  {const pcv=document.createElement('canvas');pcv.width=LW();pcv.height=LH();drawPen(pcv.getContext('2d'),false);x.drawImage(pcv,0,0)}finalBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(finalUrl)URL.revokeObjectURL(finalUrl);finalUrl=URL.createObjectURL(finalBlob);$('final').src=finalUrl;$('saved').textContent='';show('s5')};
 const b64u=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function encrypt(blob){const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
   const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,await blob.arrayBuffer());
@@ -745,31 +728,31 @@ async function upload(blob){
 function viewLink(u){const [f,k]=u.split('#');return new URL('view.html?e=3',location.href).href+'#u='+encodeURIComponent(f)+'&k='+k+(PLAIN?'&p=1':'')+(TEST?'&t=1':'')}
 let qrUrl=null,qrFor=null;
 let qrFailed=false;
-function qBtns(on){['qretry','qsave','qshare'].forEach(id=>$(id).style.display=on?'inline-flex':'none')}
+function qBtns(on){$('qretry').style.display=on?'inline-flex':'none'}
 function qFail(msg){const q=$('qr');q.classList.add('fail');qrFailed=true;q.textContent='QR을 못 만들었어요';$('qmsg').innerHTML=msg;$('qsub').style.display='none';qBtns(true)}
 async function makeQR(){const q=$('qr');q.classList.remove('fail');qBtns(false);qrFailed=false;$('qsub').style.display='';
   if(qrUrl&&qrFor===finalUrl){drawQR(qrUrl);return}
-  if(navigator.onLine===false){qFail('인터넷이 끊겨 있어요<br>연결되면 자동으로 다시 만들어요<br><small style="font-size:.7em">지금은 태블릿에 저장하거나 퀵셰어로 보내 주세요</small>');return}
+  if(navigator.onLine===false){qFail('인터넷이 끊겨 있어요<br>연결되면 자동으로 다시 만들어요<br><small style="font-size:.7em">지금은 [태블릿에 저장]을 눌러 주세요</small>');return}
   q.textContent='QR 만드는 중…';$('qmsg').innerHTML='잠깐만 기다려 주세요';
   let enc=null;try{enc=await encrypt(finalBlob)}catch(e){}
   const up=enc?await upload(enc.blob):null;const u=up?up+'#'+enc.k:null;
-  if(!u){qFail('인터넷 연결을 확인하고<br>다시 시도를 눌러 주세요<br><small style="font-size:.6em">사진은 태블릿에 보관돼서 지워지지 않아요</small><br><small style="opacity:.45;font-size:.6em">'+(enc?upDiag.join(' '):'enc')+'</small>');return}
+  if(!u){qFail('인터넷 연결을 확인하고<br>다시 시도를 눌러 주세요<br><small style="opacity:.45;font-size:.6em">'+(enc?upDiag.join(' '):'enc')+'</small>');return}
   qrUrl=u;qrFor=finalUrl;bump('qr');bumpOnline('qr');drawQR(u)}
 window.addEventListener('online',()=>{if(qrFailed&&$('s6').classList.contains('on'))makeQR()});
 function drawQR(u){const q=$('qr');if(typeof qrcode!=='function'){q.textContent='QR 도구를 못 불러왔어요';return}
   const g=qrcode(0,'L');g.addData(viewLink(u));if(/[?&]test=1/.test(location.search))window.__lastLink=viewLink(u);g.make();q.innerHTML=g.createSvgTag({cellSize:8,margin:2,scalable:true});$('qmsg').innerHTML='휴대폰 카메라로 QR코드를 찍으면<br>사진을 받을 수 있어요'}
-$('toQR').onclick=()=>{bump('done');$('qphoto').src=finalUrl;show('s6');makeQR()};
+$('toQR').onclick=()=>{qSaved=false;bump('done');$('qphoto').src=finalUrl;show('s6');makeQR()};
 $('qretry').onclick=()=>{$('qr').textContent='다시 연결하는 중…';makeQR()};
 function photoName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'santa-photo-'+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.jpg'}
 $('qsave').onclick=()=>{if(!finalBlob)return;const a=document.createElement('a');a.href=finalUrl;a.download=photoName();document.body.appendChild(a);a.click();a.remove();
-  $('qmsg').innerHTML='태블릿에 저장했어요!<br><small style="font-size:.7em">갤러리 → 다운로드 앨범에 있어요</small>'};
-$('qshare').onclick=async()=>{if(!finalBlob)return;const f=new File([finalBlob],photoName(),{type:'image/jpeg'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});$('qmsg').innerHTML='보냈어요!'}catch(e){}return}
-  $('qsave').onclick();$('qmsg').innerHTML='이 기기는 바로 보내기가 안 돼요<br>태블릿에 저장했어요'};
-$('qback').onclick=()=>{if(qrUrl||fromGal){fromGal=false;goHome();return}$('lvDeco').style.display=st.shots.length?'':'none';$('leave').hidden=false};
+  qSaved=true;$('qmsg').innerHTML='태블릿에 저장했어요!<br><small style="font-size:.7em">갤러리 → 다운로드 앨범에서 퀵셰어로 보낼 수 있어요</small>'};
+
+let qSaved=false;
+$('qback').onclick=()=>{if(qrUrl||qSaved){goHome();return}$('leave').hidden=false};
+$('qdeco').onclick=()=>show('s4');
 $('lvCancel').onclick=()=>$('leave').hidden=true;
 $('lvHome').onclick=()=>{$('leave').hidden=true;goHome()};
-$('lvDeco').onclick=()=>{$('leave').hidden=true;qrUrl=null;show('s4')};
+$('lvSave').onclick=()=>{$('qsave').onclick();$('leave').hidden=true;setTimeout(goHome,600)};
 
 function goHome(){qrUrl=null;st.layout='grid';$('lay').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.l==='grid'));showThumbs();st.shots=[];st.picked=[];st.strokes=[];st.hist=[];st.stickers.slice().forEach(removeSticker);st.theme='santa';
   $('frames').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.k==='santa'));document.querySelector('.tab[data-p=ps]').click();$('dateIn').value=DEF_DATE;setDate(DEF_DATE);show('s1')}
